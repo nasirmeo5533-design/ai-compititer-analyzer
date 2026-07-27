@@ -1,44 +1,113 @@
 # AI Competitor Analyzer
 
-Free SEO & website analysis tool. Enter any competitor URL and get detailed insights — no API key required.
+A free, instant SEO analysis tool. Paste any website URL and get a complete breakdown of meta tags, content structure, technical SEO, and actionable insights — no API key required.
+
+**Live:** [ai-competitor-analyzer.vercel.app](https://ai-competitor-analyzer.vercel.app)
+
+---
 
 ## Features
 
-- **SEO Score** — Overall score out of 100
-- **Meta Tag Analysis** — Title, description, OG tags, canonical
-- **Content Audit** — Word count, images, links, headings
-- **Technical SEO** — HTTPS, viewport, structured data, favicon
-- **Strengths & Weaknesses** — What they do well vs. where they lack
-- **Opportunities & Recommendations** — Actionable insights for you
-- **Social Media Detection** — Facebook, Twitter, LinkedIn, Instagram
-- **Copy Report** — One-click export analysis to clipboard
+- **SEO Score** — Proprietary algorithm evaluates 20+ ranking factors (score out of 100)
+- **Meta Tag Analysis** — Title, description, OG tags, canonical URLs with Google search preview
+- **Content Audit** — Word count, heading hierarchy, image alt text, link distribution
+- **Technical SEO** — HTTPS, viewport, charset, favicon, structured data, sitemap checks
+- **Performance Metrics** — Script count, stylesheets, lazy loading analysis
+- **Social Detection** — Facebook, Twitter/X, LinkedIn, Instagram presence
+- **Smart Recommendations** — Strengths, weaknesses, opportunities prioritized by impact
+- **Export Reports** — Copy or download analysis as text file
+- **History** — Local storage of recent analyses (up to 20)
 
 ## Tech Stack
 
-- **Framework:** Next.js 15 + TypeScript
-- **Styling:** Tailwind CSS v4
-- **Scraping:** Cheerio
-- **Icons:** Lucide React
-- **Hosting:** Vercel (free)
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| HTML Parsing | Cheerio |
+| Icons | Lucide React |
+| Deploy | Vercel |
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/analyze/route.ts   # API endpoint (POST)
+│   ├── globals.css             # Design tokens & components
+│   ├── layout.tsx              # Root layout + metadata
+│   └── page.tsx                # Entry point (Landing ↔ Analyzer)
+├── components/
+│   ├── Header.tsx              # Navigation bar
+│   ├── Landing.tsx             # Landing page (hero, features, tools, about, CTA)
+│   ├── Analyzer.tsx            # Analysis dashboard (search, results, history)
+│   └── ui/
+│       ├── AnalysisBlock.tsx   # Collapsible analysis items
+│       ├── Bar.tsx             # Progress bar
+│       ├── ScoreRing.tsx       # Circular score display
+│       ├── Stat.tsx            # Stat card
+│       └── TechCheck.tsx       # Pass/fail row
+└── lib/
+    └── analyzer.ts             # SEO analysis engine (Cheerio-based)
+```
 
 ## Getting Started
 
 ```bash
-# Install dependencies
+git clone https://github.com/your-username/ai-competitor-analyzer.git
+cd ai-competitor-analyzer
 npm install
-
-# Run dev server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy
+## Commands
 
-Push to GitHub → Import on Vercel → Done.
+| Command | Description |
+|---------|------------|
+| `npm run dev` | Start dev server (port 3000) |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
 
-## Author
+## How It Works
 
-**Abeer Nasir** — [LinkedIn](https://www.linkedin.com/in/abeernasir-3052b628a)
+1. User enters a URL in the search input
+2. Frontend sends POST request to `/api/analyze` with the URL
+3. Server fetches the HTML using `fetch()` with browser-like headers
+4. Cheerio parses the HTML and extracts:
+   - Meta tags (title, description, OG tags, canonical)
+   - Headings (H1-H6)
+   - Content metrics (word count, images, links)
+   - Technical checks (viewport, charset, favicon, etc.)
+   - Performance data (scripts, stylesheets, lazy loading)
+   - Social media links
+5. Analysis engine generates strengths, weaknesses, opportunities, recommendations
+6. Score calculated from 20+ weighted factors (max 100)
+7. Results displayed in tabbed dashboard (Overview, SEO, Technical, Content)
 
-Built with AI assistance (OpenCode).
+## Design System
+
+- **Primary:** `#FF6A00` (Orange)
+- **Background:** `#000000` (Black)
+- **Card:** `#111111`
+- **Border:** `#1A1A1A`
+- **Text:** `#FFFFFF` / `#A0A0A0` / `#666666`
+- **Font:** Inter (Google Fonts)
+- **Border Radius:** 12-16px
+- **Animations:** fadeUp, fadeIn, slideDown, pulseGlow
+
+## Deployment
+
+Push to `main` branch triggers automatic Vercel deployment.
+
+Manual deploy:
+```bash
+vercel --prod
+```
+
+## License
+
+Free to use. Built by [Abeer Nasir](https://www.linkedin.com/in/abeer-nasir-3052b628a/).

@@ -126,8 +126,8 @@ body {
   align-items: center;
   gap: 8px;
 }
-.btn-primary:hover { background: var(--orange-light); }
-.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(255, 106, 0, 0.3); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
 
 .btn-ghost {
   background: var(--card);
@@ -141,7 +141,7 @@ body {
   align-items: center;
   gap: 8px;
 }
-.btn-ghost:hover { border-color: var(--dim); }
+.btn-ghost:hover { border-color: var(--dim); background: var(--hover); }
 
 .tab-active {
   background: var(--orange);
